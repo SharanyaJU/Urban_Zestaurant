@@ -1,5 +1,6 @@
-target
+urban-zestaurant-ui
 urbanzestaurant/target
 .idea
 *.iml
+
 *.log
