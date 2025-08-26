@@ -3,16 +3,16 @@ FROM maven:3.9.9-eclipse-temurin-23 AS builder
 WORKDIR /app
 
 # copy only pom first for dependency caching
-COPY urbanzestaurant/pom.xml .
+COPY urbanzestaurant/pom.xml urbanzestaurant/pom.xml
+WORKDIR /app/urbanzestaurant
 RUN mvn -B dependency:go-offline
 
 # copy full source and build
-COPY urbanzestaurant ./urbanzestaurant
-WORKDIR /app/urbanzestaurant
+COPY urbanzestaurant ./ 
 RUN mvn -B -DskipTests clean package
 
 # ---------- runtime stage ----------
-FROM eclipse-temurin:23-jre-jammy
+FROM eclipse-temurin:23-jdk-jammy
 WORKDIR /app
 
 # copy built jar from builder
